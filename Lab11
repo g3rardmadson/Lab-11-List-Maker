@@ -1,0 +1,92 @@
+import java.util.ArrayList;
+import java.util.Scanner;
+
+public class Main {
+    private static ArrayList<String> list = new ArrayList<>();
+    private static Scanner scanner = new Scanner(System.in);
+    public static void main(String[] args) {
+        String choice;
+        System.out.println("Command menu: \n(Enter the letter of the command you wish to run)");
+        System.out.println("A – Add an item to the list \nD – Delete an item from the list \n" +
+                "I – Insert an item into the list \nP – Print (i.e. display) the list \nQ – Quit the program");
+        do {
+            choice = scanner.nextLine().toUpperCase();
+
+            if (choice.equals("A")) {
+                addItem();
+            } else if (choice.equals("D")) {
+                deleteItem();
+            } else if (choice.equals("I")) {
+                insertItem();
+            } else if (choice.equals("P")) {
+                printList();
+            } else if (choice.equals("Q")) {
+                if (confirmQuit()) {
+                    System.out.println("Goodbye!");
+                    return;
+                }
+            } else {
+                System.out.println("Invalid choice. Try again.");
+            }
+
+        } while (true);
+    }
+    private static void addItem() {
+        System.out.print("Enter item to add: ");
+        String item = scanner.nextLine();
+        list.add(item);
+        System.out.println("Item added.\n");
+    }
+    private static void deleteItem() {
+        if (list.isEmpty()) {
+            System.out.println("List is empty. Nothing to delete.\n");
+            return;
+        }
+        printList();
+        System.out.print("Enter item number to delete: ");
+        int index = SafeInput.GetUserName.getInt(scanner, "")-1;
+        if (index == -1) return;
+        list.remove(index);
+        System.out.println("Item deleted.\n");
+    }
+    private static void insertItem() {
+        System.out.print("Enter item to insert: ");
+        String item = scanner.nextLine();
+        System.out.print("Enter position number (1 to " + (list.size() + 1) + "): ");
+        int index = getValidInsertIndex();
+        if (index == -1) return;
+        list.add(index, item);
+        System.out.println("Item inserted.\n");
+    }
+
+    private static void printList() {
+        if (list.isEmpty()) {
+            System.out.println("List is empty.\n");
+            return;
+        }
+        System.out.println("\nCurrent List:");
+        for (int i = 0; i < list.size(); i++) {
+            System.out.println((i + 1) + ": " + list.get(i));
+        }
+        System.out.println();
+    }
+
+    private static boolean confirmQuit() {
+        System.out.print("Are you sure you want to quit? (Y/N): ");
+        String ans = scanner.nextLine().toUpperCase();
+        return ans.equals("Y");
+    }
+    private static int getValidInsertIndex() {
+        try {
+            int num = Integer.parseInt(scanner.nextLine());
+            if (num < 1 || num > list.size() + 1) {
+                System.out.println("Invalid position.\n");
+                return -1;
+            }
+            return num - 1;
+        } catch (NumberFormatException e) {
+            System.out.println("Please enter a valid number.\n");
+            return -1;
+        }
+    }
+}
